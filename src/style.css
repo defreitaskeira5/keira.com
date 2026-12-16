@@ -711,3 +711,5 @@ article:hover .tile-caption h2 a, article:hover .tile-caption h3 a,
 .copy-mini { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 6px; border: 0; background: none; font: 600 .95rem/1 Inter, sans-serif; color: var(--berry); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .copy-mini svg { width: 15px; height: 15px; flex: none; }
 .copy-mini:focus-visible { outline: 3px solid var(--magenta); outline-offset: 2px; border-radius: 4px; }
+/* globe + list: stack when the window is too narrow for both */
+.places { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
