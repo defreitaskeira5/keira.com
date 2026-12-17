@@ -117,7 +117,7 @@ ES = {
 "Minds go blank in class": "Quedarse en blanco en clase",
 "first-year university students with social anxiety.": "estudiantes de primero de carrera con ansiedad social.",
 "in stressful moments, like speaking up or presenting, their minds go blank and the words don't come.": "en momentos de estrés, como hablar en clase o presentar, se quedan en blanco y no les salen las palabras.",
-"so they avoid those moments, and every next one feels scarier.": "así que evitan esos momentos, y cada vez el siguiente da más miedo.",
+"they start avoiding those moments, and every next one feels scarier.": "acaban evitando esos momentos, y cada vez el siguiente da más miedo.",
 "Six interviews, one pattern": "Seis entrevistas, un patrón",
 "I read up on social anxiety, then interviewed first-year students: five one-on-one and a mini focus group of three. When my tutors said my research was too broad, I went back to the interviews to look for patterns. The one that kept coming up was the blank mind.":
     "Primero me documenté sobre la ansiedad social y luego entrevisté a estudiantes de primero de carrera: cinco entrevistas individuales y un mini focus group de tres. Cuando mis tutores me dijeron que mi investigación era demasiado amplia, volví a las entrevistas a buscar patrones. El que más se repetía era quedarse en blanco.",
@@ -234,7 +234,7 @@ ES = {
 "My CV, but cuter": "Mi CV, pero más mono",
 "Student Assistant, Content Creator at NHL Stenden": "Student Assistant, creadora de contenido en NHL Stenden",
 "Dec 2025 – Jul 2026": "dic. 2025 – jul. 2026",
-"I made social media content for students and did presenting and hosting. Instagram grew from about 19.7K to 29.9K followers while I was there.":
+"I made social media content for students and did presenting and hosting. NHL Stenden's Instagram grew from about 19.7K to 29.9K followers while I was there.":
     "Creaba contenido para redes sociales pensado para estudiantes, y también presentaba y conducía eventos. Mientras estuve, la cuenta de Instagram de NHL Stenden pasó de unos 19,7K a 29,9K seguidores.",
 "Visual Design Intern at KLM Engineering & Maintenance": "Diseñadora visual en prácticas en KLM Engineering & Maintenance",
 "Feb – Jul 2025": "feb. – jul. 2025",

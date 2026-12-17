@@ -313,7 +313,7 @@ def build_shark():
     S.append(("Minds go blank in class", """
 <p><strong>Who:</strong> first-year university students with social anxiety.<br>
 <strong>What:</strong> in stressful moments, like speaking up or presenting, their minds go blank and the words don't come.<br>
-<strong>Why it matters:</strong> so they avoid those moments, and every next one feels scarier.</p>
+<strong>Why it matters:</strong> they start avoiding those moments, and every next one feels scarier.</p>
 """))
     S.append(("Six interviews, one pattern", """
 <p>I read up on social anxiety, then interviewed first-year students: five one-on-one and a mini focus group of three. When my tutors said my research was too broad, I went back to the interviews to look for patterns. The one that kept coming up was the blank mind.</p>
@@ -436,7 +436,7 @@ def build_about():
         cls="reveal", label="Places that shaped me")
     exp = win("experience.txt", """<h2>My CV, but cuter</h2>
         <ul class="exp-list">
-          <li><h3>Student Assistant, Content Creator at NHL Stenden</h3><p class="exp-date">Dec 2025 – Jul 2026</p><p>I made social media content for students and did presenting and hosting. Instagram grew from about 19.7K to 29.9K followers while I was there.</p></li>
+          <li><h3>Student Assistant, Content Creator at NHL Stenden</h3><p class="exp-date">Dec 2025 – Jul 2026</p><p>I made social media content for students and did presenting and hosting. NHL Stenden's Instagram grew from about 19.7K to 29.9K followers while I was there.</p></li>
           <li><h3>Visual Design Intern at KLM Engineering &amp; Maintenance</h3><p class="exp-date">Feb – Jul 2025</p><p>I designed onboarding communication, campaign materials, newsletters, dashboards and employee resources. It showed me how good design makes information easier to understand and use.</p></li>
           <li><h3>Tools</h3><p>Figma, FigJam, Framer, Adobe Illustrator, Photoshop and InDesign, Miro, Canva, and vibe coding (Claude Code).</p></li>
         </ul>""", cls="reveal", body_cls="win-body--tint", label="Experience")
