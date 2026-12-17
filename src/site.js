@@ -1,9 +1,11 @@
+// Language helper, shared by every part of this file
+var KDF_ES = (document.documentElement.getAttribute('lang') || '').slice(0, 2) === 'es';
+function T(en, es) { return KDF_ES ? es : en; }
+
 // Small enhancements only. The site works fully without this file.
 (function () {
   var root = document.documentElement;
   root.classList.remove('no-js');
-  var ES = (root.getAttribute('lang') || '').slice(0, 2) === 'es';
-  function T(en, es) { return ES ? es : en; }
 
   // --- Motion toggle (remembers choice; OS setting is respected by default)
   var KEY = 'kdf-motion';
