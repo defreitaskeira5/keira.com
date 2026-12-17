@@ -196,3 +196,71 @@ document.querySelectorAll('.copy-email').forEach(function (btn) {
     }
   });
 });
+
+// --- Working window buttons: close (leaves a desktop icon to reopen) and maximise
+(function () {
+  var root = document.documentElement;
+  var backdrop = null, maxWin = null, ghost = null;
+  function restore() {
+    if (!maxWin) return;
+    var btn = maxWin.querySelector('.wc-max');
+    maxWin.classList.remove('is-max');
+    if (btn) { btn.setAttribute('aria-pressed', 'false'); btn.setAttribute('aria-label', btn.getAttribute('aria-label').replace(/^Restore/, 'Maximise')); }
+    if (backdrop) backdrop.hidden = true;
+    if (ghost && ghost.parentNode) ghost.parentNode.removeChild(ghost);
+    ghost = null;
+    root.classList.remove('has-max');
+    maxWin = null;
+  }
+  function maximise(win) {
+    restore();
+    if (!backdrop) {
+      backdrop = document.createElement('div');
+      backdrop.className = 'win-backdrop';
+      backdrop.addEventListener('click', restore);
+      document.body.appendChild(backdrop);
+    }
+    backdrop.hidden = false;
+    // keep the window's space on the page so nothing behind it jumps
+    ghost = document.createElement('div');
+    ghost.className = 'win-ghost ' + Array.prototype.filter.call(win.classList, function (c) { return /^w-/.test(c); }).join(' ');
+    ghost.setAttribute('aria-hidden', 'true');
+    ghost.style.height = win.offsetHeight + 'px';
+    win.parentNode.insertBefore(ghost, win);
+    win.classList.add('is-max');
+    root.classList.add('has-max');
+    var btn = win.querySelector('.wc-max');
+    btn.setAttribute('aria-pressed', 'true');
+    btn.setAttribute('aria-label', btn.getAttribute('aria-label').replace(/^Maximise/, 'Restore'));
+    maxWin = win;
+  }
+  document.querySelectorAll('.wc-max').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var win = btn.closest('.win');
+      if (win.classList.contains('is-max')) { restore(); btn.focus(); } else { maximise(win); btn.focus(); }
+    });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && maxWin) { var b = maxWin.querySelector('.wc-max'); restore(); if (b) b.focus(); }
+  });
+  document.querySelectorAll('.wc-close').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var win = btn.closest('.win');
+      if (win === maxWin) restore();
+      var icon = document.querySelector('.desk-icon[data-opens="' + win.getAttribute('data-win') + '"]');
+      win.hidden = true;
+      if (icon) { icon.hidden = false; icon.focus(); }
+    });
+  });
+  document.querySelectorAll('.desk-icon').forEach(function (icon) {
+    icon.addEventListener('click', function () {
+      var win = document.querySelector('.win[data-win="' + icon.getAttribute('data-opens') + '"]');
+      if (!win) return;
+      win.classList.add('reopened');
+      win.hidden = false;
+      icon.hidden = true;
+      var c = win.querySelector('.wc-close');
+      if (c) c.focus();
+    });
+  });
+})();

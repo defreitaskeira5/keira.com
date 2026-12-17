@@ -27,7 +27,7 @@ PROJECTS = [
     {
         "slug": "shark",
         "title": "Shark",
-        "summary": "A tool that helps first-year students with social anxiety prepare personal coping cards before stressful moments in class.",
+        "summary": "How do you face the moments social anxiety makes you want to avoid? My bachelor's graduation project, Shark, helps first-year students with social anxiety prepare personal coping cards before stressful moments in class.",
         "discipline": "UX/UI Design, Research, Prototyping",
         "year": "2026",
         "cover": "shark-mock-6",
@@ -37,7 +37,7 @@ PROJECTS = [
     {
         "slug": "troostonline",
         "title": "TroostOnline",
-        "summary": "Light a Star: a gentle way for grieving children to leave a message for someone they miss. A collaborative concept for a grief-support platform.",
+        "summary": "A night sky full of messages for people who are missed. I co-developed Light a Star to help grieving children feel less alone. It's now live on TroostOnline.",
         "discipline": "Concept Development, UX Research",
         "year": 2025,
         "cover": "troost-mockup",
@@ -46,30 +46,43 @@ PROJECTS = [
     },
     # Placeholders: replace with real projects (set "placeholder": False and add a case study page)
     {
-        "slug": "project-3", "title": "Project 3", "placeholder": True,
-        "summary": "Coming soon. A one-sentence description of the project goes here.",
-        "discipline": "Discipline, Discipline", "year": None, "cover": None, "cover_alt": "", "featured": False,
-    },
-    {
-        "slug": "project-4", "title": "Project 4", "placeholder": True,
-        "summary": "Coming soon. A one-sentence description of the project goes here.",
-        "discipline": "Discipline, Discipline", "year": None, "cover": None, "cover_alt": "", "featured": False,
+        "slug": "new_project", "title": "Coming soon", "placeholder": True,
+        "summary": "I'm working on a digital solution that helps South Americans move to Spain. Stay tuned!",
+        "discipline": "UX/UI Design", "year": None, "cover": None, "cover_alt": "", "featured": False,
     },
 ]
 
 # ---------------------------------------------------------------- layout
 # ---------------------------------------------------------------- window helper
-def win(title, body, cls="", body_cls="", tag="section", label=None, foot="", attrs=""):
-    """A Y2K desktop window. The filename title bar is decoration; real headings live inside."""
+def win(title, body, cls="", body_cls="", tag="section", label=None, foot="", attrs="", close=False, maxi=False):
+    """A Y2K desktop window. The filename title bar is decoration; real headings live inside.
+    close / maxi turn the close and maximise buttons into working buttons."""
     lab = f' aria-label="{e(label)}"' if label else ""
+    i_min = '<svg viewBox="0 0 10 10"><path d="M2 8h6"/></svg>'
+    i_max = '<svg viewBox="0 0 10 10"><rect x="2" y="2" width="6" height="6"/></svg>'
+    i_x = '<svg viewBox="0 0 10 10"><path d="M2 2l6 6M8 2l-6 6"/></svg>'
+    b_min = f'<span aria-hidden="true">{i_min}</span>'
+    b_max = (f'<button type="button" class="wc wc-max" aria-pressed="false" aria-label="Maximise {e(title)}">{i_max}</button>'
+             if maxi else f'<span aria-hidden="true">{i_max}</span>')
+    b_x = (f'<button type="button" class="wc wc-close" aria-label="Close {e(title)}">{i_x}</button>'
+           if close else f'<span aria-hidden="true">{i_x}</span>')
+    live = close or maxi
+    bar_hidden = "" if live else ' aria-hidden="true"'
+    t_hidden = ' aria-hidden="true"' if live else ""
     return f"""<{tag} class="win {cls}"{lab}{attrs}>
-  <div class="win-bar" aria-hidden="true"><span class="win-title">{e(title)}</span><span class="win-ctrls"><span><svg viewBox="0 0 10 10"><path d="M2 8h6"/></svg></span><span><svg viewBox="0 0 10 10"><rect x="2" y="2" width="6" height="6"/></svg></span><span><svg viewBox="0 0 10 10"><path d="M2 2l6 6M8 2l-6 6"/></svg></span></span></div>
+  <div class="win-bar"{bar_hidden}><span class="win-title"{t_hidden}>{e(title)}</span><span class="win-ctrls">{b_min}{b_max}{b_x}</span></div>
   <div class="win-body {body_cls}">{body}</div>{f'<div class="win-foot">{foot}</div>' if foot else ''}
 </{tag}>"""
 
+def desk_icon(target, label, icon):
+    """Shown in place of a closed window; clicking it opens the window again."""
+    return (f'<button type="button" class="desk-icon desk-icon--{target}" data-opens="{target}" hidden>'
+            f'<span class="desk-icon-img" aria-hidden="true">{icon}</span>'
+            f'<span class="desk-icon-label">{e(label)}</span><span class="visually-hidden"> (open window)</span></button>')
+
 ICON_MAIL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.3V17h16V7.3l-8 5.4-8-5.4zM5.6 7l6.4 4.3L18.4 7H5.6z"/></svg>'
 ICON_IN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3V9.5zm6.5 0h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4V9.5z"/></svg>'
-ENVELOPE = '<svg class="envelope" viewBox="0 0 64 48" aria-hidden="true"><rect x="2" y="4" width="60" height="40" rx="6" fill="#fff" stroke="#12001F" stroke-width="2"/><path d="M4 8l28 20L60 8" fill="none" stroke="#12001F" stroke-width="2"/><path d="M32 22c-3-4-9-2-8 2 1 3 8 7 8 7s7-4 8-7c1-4-5-6-8-2z" fill="#E10098"/></svg>'
+ENVELOPE = '<svg class="envelope" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 12" width="64" height="48" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M1 0h14v1H1zm-1 1h1v10H0zm15 0h1v10h-1zM2 2h1v1H2zm11 0h1v1h-1zM3 3h1v1H3zm9 0h1v1h-1zM4 4h1v1H4zm7 0h1v1h-1zM5 5h1v1H5zm5 0h1v1h-1zM6 6h4v1H6zM1 11h14v1H1zM1 10h1v1H1zm1-1h1v1H2zm1-1h1v1H3zm1-1h1v1H4zM14 10h1v1h-1zm-1-1h1v1h-1zm-1-1h1v1h-1zm-1-1h1v1h-1z"/><path fill="#E10098" d="M5.5 5h2v1h-2zm3 0h2v1h-2zM5.5 6h5v1h-5zm1 1h3v1h-3zm1 1h1v1h-1z"/></svg>'
 
 def head(title, desc, prefix):
     return f"""<!doctype html>
@@ -109,7 +122,7 @@ def header(prefix, current):
         <ul class="nav-links">
           {link("Work", "work/index.html", "work")}
           {link("About me", "about/index.html", "about")}
-          {link("Contact", "contact/index.html", "contact")}
+          {link("Say hi", "contact/index.html", "contact")}
         </ul>
         <div class="lang" role="group" aria-label="Language"><span class="lang-on" aria-current="true">EN</span><span class="lang-sep" aria-hidden="true">|</span><span class="lang-off" aria-disabled="true" title="Spanish version coming soon">ES</span></div>
         <button class="motion-toggle motion-toggle--inline" type="button" aria-pressed="false"><span class="dot" aria-hidden="true"></span><span class="label">Animations on</span></button>
@@ -129,7 +142,7 @@ def footer(prefix, tab="welcome!!!.png"):
       <p class="footer-small" style="margin-top:.8rem"><button class="motion-link" type="button" aria-pressed="false"><span class="label">Turn animations off</span></button></p>
     </div>
     <div class="footer-talk">
-      <h2>Let's Talk!</h2>
+      <h2>Keep in touch :)</h2>
       <ul class="footer-links">
         <li><a href="mailto:{EMAIL}"><span class="ico">{ICON_MAIL}</span>{EMAIL}</a></li>
         <li><a href="{LINKEDIN}" rel="noopener"><span class="ico">{ICON_IN}</span>LinkedIn</a></li>
@@ -158,33 +171,32 @@ def build_home():
     pf = ""
     feat = next(p for p in PROJECTS if p["featured"])
     me = win("me.png", pic(pf, "avatar", "Illustrated avatar of Keira with long curly hair on a purple background", loading="eager"),
-             cls="w-me win--purple", body_cls="win-body--flush", label="About me",
+             cls="w-me win--purple", body_cls="win-body--flush", label="About me", close=True, maxi=True, attrs=' data-win="me"',
              foot=f'<a class="btn btn--glass btn--sm btn--caps" href="about/index.html">About me</a>')
     msg = win("new message! (1)", f"""{ENVELOPE}<h2 class="visually-hidden">Contact</h2>
-      <p>Whether it's about a project, a question about my work or a role, let's talk!</p>
-      <a class="btn btn--lime btn--sm btn--caps" href="contact/index.html">Contact</a>""",
-              cls="w-msg", body_cls="win-body--tint", label="New message")
+      <p>I'm looking for a UX/UI internship or junior role. Want to write back?</p>
+      <a class="btn btn--lime btn--sm btn--caps" href="contact/index.html">Say hi</a>""",
+              cls="w-msg", body_cls="win-body--tint", label="New message", close=True, maxi=True, attrs=' data-win="msg"')
     welcome = win("welcome!!!.png", f"""
-      <h1 class="type-h1"><span class="visually-hidden">Hi! I'm Keira. A hands-on UX designer who loves the research as much as the visuals.</span><span aria-hidden="true"><span class="type-line"><span class="typed" data-text="Hi! I'm Keira">Hi! I'm Keira</span><span class="caret"></span></span><span class="type-rest">A hands‑on UX designer who loves the research as much as the visuals</span></span></h1>
-      <p class="welcome-sub">Based in Madrid, currently doing my Master's in UX at UDIT.</p>
+      <h1 class="type-h1"><span class="visually-hidden">Hi! I'm Keira. I turn questions into designs that are easy to use.</span><span aria-hidden="true"><span class="type-line"><span class="typed" data-text="Hi! I'm Keira">Hi! I'm Keira</span><span class="caret"></span></span><span class="type-rest">I turn questions into designs that are easy to use.</span></span></h1>
+      <p class="welcome-sub">UX/UI designer based in Madrid.</p>
       <p><a class="btn btn--lime btn--caps" href="work/index.html">View my work</a></p>
       <div class="statusbar"><span class="sb-cell sb-deco" aria-hidden="true"><svg viewBox="0 0 11 7" shape-rendering="crispEdges"><rect x="0" y="0" width="1" height="1" fill="#12001F"/><rect x="1" y="0" width="1" height="1" fill="#12001F"/><rect x="2" y="0" width="1" height="1" fill="#12001F"/><rect x="3" y="0" width="1" height="1" fill="#12001F"/><rect x="4" y="0" width="1" height="1" fill="#12001F"/><rect x="5" y="0" width="1" height="1" fill="#12001F"/><rect x="6" y="0" width="1" height="1" fill="#12001F"/><rect x="7" y="0" width="1" height="1" fill="#12001F"/><rect x="8" y="0" width="1" height="1" fill="#12001F"/><rect x="9" y="0" width="1" height="1" fill="#12001F"/><rect x="10" y="0" width="1" height="1" fill="#12001F"/><rect x="0" y="1" width="1" height="1" fill="#12001F"/><rect x="1" y="1" width="1" height="1" fill="#12001F"/><rect x="2" y="1" width="1" height="1" fill="#ffffff"/><rect x="3" y="1" width="1" height="1" fill="#ffffff"/><rect x="4" y="1" width="1" height="1" fill="#ffffff"/><rect x="5" y="1" width="1" height="1" fill="#ffffff"/><rect x="6" y="1" width="1" height="1" fill="#ffffff"/><rect x="7" y="1" width="1" height="1" fill="#ffffff"/><rect x="8" y="1" width="1" height="1" fill="#ffffff"/><rect x="9" y="1" width="1" height="1" fill="#12001F"/><rect x="10" y="1" width="1" height="1" fill="#12001F"/><rect x="0" y="2" width="1" height="1" fill="#12001F"/><rect x="1" y="2" width="1" height="1" fill="#ffffff"/><rect x="2" y="2" width="1" height="1" fill="#12001F"/><rect x="3" y="2" width="1" height="1" fill="#ffffff"/><rect x="4" y="2" width="1" height="1" fill="#ffffff"/><rect x="5" y="2" width="1" height="1" fill="#ffffff"/><rect x="6" y="2" width="1" height="1" fill="#ffffff"/><rect x="7" y="2" width="1" height="1" fill="#ffffff"/><rect x="8" y="2" width="1" height="1" fill="#12001F"/><rect x="9" y="2" width="1" height="1" fill="#ffffff"/><rect x="10" y="2" width="1" height="1" fill="#12001F"/><rect x="0" y="3" width="1" height="1" fill="#12001F"/><rect x="1" y="3" width="1" height="1" fill="#ffffff"/><rect x="2" y="3" width="1" height="1" fill="#ffffff"/><rect x="3" y="3" width="1" height="1" fill="#12001F"/><rect x="4" y="3" width="1" height="1" fill="#ffffff"/><rect x="5" y="3" width="1" height="1" fill="#ffffff"/><rect x="6" y="3" width="1" height="1" fill="#ffffff"/><rect x="7" y="3" width="1" height="1" fill="#12001F"/><rect x="8" y="3" width="1" height="1" fill="#ffffff"/><rect x="9" y="3" width="1" height="1" fill="#ffffff"/><rect x="10" y="3" width="1" height="1" fill="#12001F"/><rect x="0" y="4" width="1" height="1" fill="#12001F"/><rect x="1" y="4" width="1" height="1" fill="#ffffff"/><rect x="2" y="4" width="1" height="1" fill="#ffffff"/><rect x="3" y="4" width="1" height="1" fill="#ffffff"/><rect x="4" y="4" width="1" height="1" fill="#12001F"/><rect x="5" y="4" width="1" height="1" fill="#E10098"/><rect x="6" y="4" width="1" height="1" fill="#12001F"/><rect x="7" y="4" width="1" height="1" fill="#ffffff"/><rect x="8" y="4" width="1" height="1" fill="#ffffff"/><rect x="9" y="4" width="1" height="1" fill="#ffffff"/><rect x="10" y="4" width="1" height="1" fill="#12001F"/><rect x="0" y="5" width="1" height="1" fill="#12001F"/><rect x="1" y="5" width="1" height="1" fill="#ffffff"/><rect x="2" y="5" width="1" height="1" fill="#ffffff"/><rect x="3" y="5" width="1" height="1" fill="#ffffff"/><rect x="4" y="5" width="1" height="1" fill="#ffffff"/><rect x="5" y="5" width="1" height="1" fill="#12001F"/><rect x="6" y="5" width="1" height="1" fill="#ffffff"/><rect x="7" y="5" width="1" height="1" fill="#ffffff"/><rect x="8" y="5" width="1" height="1" fill="#ffffff"/><rect x="9" y="5" width="1" height="1" fill="#ffffff"/><rect x="10" y="5" width="1" height="1" fill="#12001F"/><rect x="0" y="6" width="1" height="1" fill="#12001F"/><rect x="1" y="6" width="1" height="1" fill="#12001F"/><rect x="2" y="6" width="1" height="1" fill="#12001F"/><rect x="3" y="6" width="1" height="1" fill="#12001F"/><rect x="4" y="6" width="1" height="1" fill="#12001F"/><rect x="5" y="6" width="1" height="1" fill="#12001F"/><rect x="6" y="6" width="1" height="1" fill="#12001F"/><rect x="7" y="6" width="1" height="1" fill="#12001F"/><rect x="8" y="6" width="1" height="1" fill="#12001F"/><rect x="9" y="6" width="1" height="1" fill="#12001F"/><rect x="10" y="6" width="1" height="1" fill="#12001F"/></svg> 1 new message</span><span class="sb-cell sb-deco" aria-hidden="true"><svg viewBox="0 0 7 6" shape-rendering="crispEdges"><rect x="1" y="0" width="1" height="1" fill="#12001F"/><rect x="2" y="0" width="1" height="1" fill="#12001F"/><rect x="4" y="0" width="1" height="1" fill="#12001F"/><rect x="5" y="0" width="1" height="1" fill="#12001F"/><rect x="0" y="1" width="1" height="1" fill="#12001F"/><rect x="1" y="1" width="1" height="1" fill="#FF8AD8"/><rect x="2" y="1" width="1" height="1" fill="#FF8AD8"/><rect x="3" y="1" width="1" height="1" fill="#12001F"/><rect x="4" y="1" width="1" height="1" fill="#FF8AD8"/><rect x="5" y="1" width="1" height="1" fill="#FF8AD8"/><rect x="6" y="1" width="1" height="1" fill="#12001F"/><rect x="0" y="2" width="1" height="1" fill="#12001F"/><rect x="1" y="2" width="1" height="1" fill="#FF8AD8"/><rect x="2" y="2" width="1" height="1" fill="#FF8AD8"/><rect x="3" y="2" width="1" height="1" fill="#FF8AD8"/><rect x="4" y="2" width="1" height="1" fill="#FF8AD8"/><rect x="5" y="2" width="1" height="1" fill="#FF8AD8"/><rect x="6" y="2" width="1" height="1" fill="#12001F"/><rect x="1" y="3" width="1" height="1" fill="#12001F"/><rect x="2" y="3" width="1" height="1" fill="#FF8AD8"/><rect x="3" y="3" width="1" height="1" fill="#FF8AD8"/><rect x="4" y="3" width="1" height="1" fill="#FF8AD8"/><rect x="5" y="3" width="1" height="1" fill="#12001F"/><rect x="2" y="4" width="1" height="1" fill="#12001F"/><rect x="3" y="4" width="1" height="1" fill="#FF8AD8"/><rect x="4" y="4" width="1" height="1" fill="#12001F"/><rect x="3" y="5" width="1" height="1" fill="#12001F"/></svg> Online</span><span class="sb-cell sb-open"><svg aria-hidden="true" viewBox="0 0 4 4" shape-rendering="crispEdges"><rect x="1" y="0" width="1" height="1" fill="#3d7a00"/><rect x="2" y="0" width="1" height="1" fill="#3d7a00"/><rect x="0" y="1" width="1" height="1" fill="#3d7a00"/><rect x="1" y="1" width="1" height="1" fill="#B8FF2E"/><rect x="2" y="1" width="1" height="1" fill="#B8FF2E"/><rect x="3" y="1" width="1" height="1" fill="#3d7a00"/><rect x="0" y="2" width="1" height="1" fill="#3d7a00"/><rect x="1" y="2" width="1" height="1" fill="#B8FF2E"/><rect x="2" y="2" width="1" height="1" fill="#B8FF2E"/><rect x="3" y="2" width="1" height="1" fill="#3d7a00"/><rect x="1" y="3" width="1" height="1" fill="#3d7a00"/><rect x="2" y="3" width="1" height="1" fill="#3d7a00"/></svg> Open to work</span></div>""",
-              cls="w-welcome win--blue", label="Welcome")
-    latest = win(f"latest_work/{feat['slug']}.png", f"""<div class="latest">
-      <div>{pic(pf, feat["cover"], feat["cover_alt"])}</div>
+              cls="w-welcome win--blue", label="Welcome", maxi=True)
+    latest = win(f"featured_work/{feat['slug']}.png", f"""<div class="latest">
+      <div class="latest-pic">{pic(pf, feat["cover"], feat["cover_alt"])}<p class="pic-label">UX/UI Design, Research, Prototyping</p></div>
       <div>
-        <h2>Latest work: {e(feat["title"])}</h2>
-        <p class="meta-line meta-sub">UX/UI Design, Research, Prototyping</p>
-        <p>{e(feat["summary"])} My individual graduation project, from first interviews to a tested interactive prototype.</p>
+        <h2>Featured work: {e(feat["title"])}</h2>
+        <p>{e(feat["summary"])}</p>
         <a class="btn btn--lime btn--caps" href="work/{feat["slug"]}/index.html">Read the case study<span class="visually-hidden">: {e(feat["title"])}</span></a>
-      </div></div>""", cls="reveal", label="Latest work")
+      </div></div>""", cls="reveal", label="Featured work")
     body = f"""{header(pf, "home")}
 <main id="main" class="desk">
-  <div class="home-grid">{me}{msg}{welcome}</div>
+  <div class="home-grid">{me}{desk_icon("me", "me.png", f'<img src="{pf}assets/img/avatar.jpg" alt="" width="48" height="48">')}{msg}{desk_icon("msg", "new message! (1)", ENVELOPE)}{welcome}</div>
   <div class="home-row">{latest}</div>
 </main>
 {footer(pf)}"""
-    write("index.html", head("Keira de Freitas · UX/UI Designer", "Portfolio of Keira de Freitas, a UX/UI designer based in Madrid.", pf) + body)
+    write("index.html", head("Keira de Freitas, UX/UI Designer", "Portfolio of Keira de Freitas, a UX/UI designer based in Madrid.", pf) + body)
 
 # ---------------------------------------------------------------- work
 def tile(p, pf, heading="h2", ar="4/3"):
@@ -215,15 +227,15 @@ def build_work():
     ars = ["4/3", "4/3"]
     items = "".join(f"<li>{tile(p, pf, ar=ars[i % 2])}</li>" for i, p in enumerate(PROJECTS))
     intro = win("keira's_projects", f"""<h1>Things I've made</h1>
-      <p class="lede">A small, honest selection. Each one shows how I think through a problem, who I worked with, and what I learned along the way.</p>
+      <p class="lede">Here's a little peek into how I work. Click a project to open its full case study.</p>
       <ul class="work-grid">{items}</ul>""",
-      cls="page-intro win--blue", label="Work")
+      cls="page-intro win--blue", label="Work", maxi=True)
     body = f"""{header(pf, "work")}
 <main id="main" class="desk">
   {intro}
 </main>
 {footer(pf, "keira's_projects")}"""
-    write("work/index.html", head("Work · Keira de Freitas", "Case studies by Keira de Freitas.", pf) + body)
+    write("work/index.html", head("Work by Keira de Freitas", "Case studies by Keira de Freitas, UX/UI designer in Madrid.", pf) + body)
 
 
 ICON_PLAY = '<svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>'
@@ -249,19 +261,21 @@ def player(pf, v):
 </div>"""
 
 # ---------------------------------------------------------------- case studies
-def case_page(p, facts, sections, hero_img, hero_alt, video=None):
+def case_page(p, facts, sections, hero_img, hero_alt, video=None, result=None):
     pf = "../../"
     facts_html = "".join(f"<div><dt>{e(k)}</dt><dd>{v}</dd></div>" for k, v in facts)
     secs = ""
-    for i, (title, content) in enumerate(sections, 1):
+    for i, sec in enumerate(sections, 1):
+        title, content = sec[0], sec[1]
+        media = f'<div class="sec-media">{sec[2]}</div>' if len(sec) > 2 and sec[2] else ""
         secs += f"""<section class="case-section" aria-labelledby="s{i}">
   <div><span class="num">{i:02d}</span><h2 id="s{i}">{title}</h2></div>
-  <div class="prose">{content}</div>
+  <div class="prose">{content}</div>{media}
 </section>"""
     others = [o for o in PROJECTS if o["slug"] != p["slug"] and not o.get("placeholder")]
     more = "".join(f"<li>{tile(o, pf, heading='h3')}</li>" for o in others)
     intro = win(f"{p['slug']}_case_study.doc", f"""<p><a href="{pf}work/index.html">← All work</a></p>
-        <h1>{e(p["title"])}</h1><p class="lede">{e(p["summary"])}</p>""", cls="win--blue", label="Project introduction")
+        <h1>{e(p["title"])}</h1><p class="lede">{e(p["summary"])}</p>{f'<p class="result-line"><strong>{result[0]}:</strong> {result[1]}</p>' if result else ''}""", cls="win--blue", label="Project introduction")
     facts_w = win("info.txt", f"<dl>{facts_html}</dl>", cls="facts", body_cls="win-body--tint", label="Project facts")
     if video:
         hero = win(video["file"], player(pf, video), cls="case-hero win--purple", body_cls="win-body--flush", tag="div", label=video["label"])
@@ -279,7 +293,7 @@ def case_page(p, facts, sections, hero_img, hero_alt, video=None):
   </section>
 </main>
 {footer(pf, p['slug'] + '_case_study.doc')}"""
-    write(f"work/{p['slug']}/index.html", head(f"{p['title']} · Keira de Freitas", p["summary"], pf) + body)
+    write(f"work/{p['slug']}/index.html", head(f"{p['title']}, a case study by Keira de Freitas", p["summary"], pf) + body)
 
 def gallery(pf, items, minw="150px"):
     figs = "".join(f'<figure>{pic(pf, n, a)}{f"<figcaption>{e(c)}</figcaption>" if c else ""}</figure>' for n, a, c in items)
@@ -290,71 +304,48 @@ def figure(pf, n, alt, cap):
 def build_shark():
     p = PROJECTS[0]; pf = "../../"
     facts = [
-        ("My role", "Everything, end to end: research, concept, UX/UI, prototyping, testing, branding"),
-        ("Type", "Individual graduation project, NHL Stenden"),
+        ("My role", "Everything: research, concept, UX/UI, prototyping, testing and branding"),
+        ("Type", "Graduation project"),
         ("Year", "2026"),
         ("Focus", e(p["discipline"])),
     ]
     S = []
-    S.append(("The challenge", """
-<p>Starting university means meeting new people, speaking up in class, working in groups and presenting. For students with social anxiety, these moments can be really hard.</p>
-<p>The problem turned out to be more specific than “feeling nervous”. Anxiety can cause cognitive overload: your mind goes blank, words don't come out, and it gets hard to think clearly. That pushes people towards avoidance, which makes the next situation even scarier.</p>
-<div class="callout glass"><p><strong>Starting question:</strong> How might I help first-year university students manage social anxiety during academic social situations?</p></div>
+    S.append(("Minds go blank in class", """
+<p><strong>Who:</strong> first-year university students with social anxiety.<br>
+<strong>What:</strong> in stressful moments, like speaking up or presenting, their minds go blank and the words don't come.<br>
+<strong>Why it matters:</strong> so they avoid those moments, and every next one feels scarier.</p>
 """))
-    S.append(("Research", f"""
-<p>I started with desk research into social anxiety and how it affects participation, including Clark and Wells' cognitive model, CBT, coping cards (Beck), implementation intentions (Gollwitzer), self-efficacy (Bandura) and Fogg's behaviour model.</p>
-<p>Then I ran six semi-structured interviews with first-year students from different programmes: five one-on-one and one mini focus group with three people.</p>
-<p>At my midterm, my tutors told me the research was too broad. Instead of starting over, I went back to the interviews and looked for patterns. Three came up again and again:</p>
-<ul>
-<li><strong>Fear of being judged:</strong> not being liked, disappointing people, looking incompetent.</li>
-<li><strong>Cognitive overload:</strong> the most consistent one. Minds going blank in the moment.</li>
-<li><strong>Avoidance:</strong> skipping questions in class or not contacting the university, even when it mattered.</li>
-</ul>
+    S.append(("Six interviews, one pattern", """
+<p>I read up on social anxiety, then interviewed first-year students: five one-on-one and a mini focus group of three. When my tutors said my research was too broad, I went back to the interviews to look for patterns. The one that kept coming up was the blank mind.</p>
 <p class="quote">“I just didn't have words in my mouth.”</p>
-<p>That blank-mind moment became the thing worth designing for, because it pointed at a specific moment where a product could actually help.</p>
+<p>I mapped it through Alicia, a 19-year-old first-year persona, from overthinking before class to replaying everything afterwards.</p>
 """))
-    S.append(("Defining the problem", """
-<p>I mapped the experience of Alicia, a 19-year-old first-year persona, across four phases: the build-up and overthinking, the panic right before speaking, dissociation and overload during the interaction, and rumination and avoidance afterwards.</p>
-<div class="callout glass"><p>First-year students with social anxiety can experience cognitive overload during academic social situations, causing their minds to go blank. This makes participation difficult and reinforces avoidance.</p></div>
-<p>Talking to Dr Corine Dijk changed my direction. Something that feels comforting in the short term, like a grounding object, can become a safety behaviour that keeps anxiety going. So instead of only making people feel comfortable, I wanted to help them build real confidence through small behavioural experiments.</p>
-"""))
-    S.append(("Exploring ideas", f"""
-<p>My first concept was a digital journal for the study start weeks. Feedback showed I was trying to solve too many problems at once, so I narrowed down and explored three new directions: a physical booklet of scripts, a digital tool with personal coping cards, and a grounding object.</p>
-<p>I tested these with three students. The grounding object got the strongest first reaction because it takes almost no effort, but they also said they needed help when their mind actually went blank: a low-key cheat sheet. That pushed me towards digital coping cards that are easy to reach.</p>
-{gallery(pf, [("shark-wf1-1","Early wireframe of the Shark home screen with cards","First iteration"),("shark-wf1-3","Early wireframe of the card building step",""),("shark-wf1-4","Early wireframe showing three coping prompts",""),("shark-wf1-6","Early wireframe of the reflection step","")])}
-"""))
-    S.append(("Designing Shark", f"""
-<p>I named it Shark after “shark mentality”: keep moving, even when it's uncomfortable. The six-word story became my guide for every decision: <em>Keep moving forward, even in deep water.</em></p>
-<h3>Three steps</h3>
-<ul>
-<li><strong>Create a card:</strong> pick the situation type, name it, set a time.</li>
-<li><strong>Check in:</strong> write down what you expect and rate how anxious you feel. This is the prediction part of a behavioural experiment.</li>
-<li><strong>Make the coping card:</strong> fill in three if-then prompts, like “If my mind goes blank, I will say…”, with suggested answers for when words are hard to find.</li>
-</ul>
-<p>After the event, you come back and reflect on what actually happened compared with what you predicted. That's how you collect evidence against the anxious thoughts.</p>
-{gallery(pf, [("shark-wf2-9","Onboarding screen wireframe with the Shark tagline","Second iteration: onboarding"),("shark-wf2-3","Step one wireframe: choosing the situation",""),("shark-wf2-5","Step three wireframe: three if-then prompts",""),("shark-wf2-6","Reflection wireframe comparing prediction and reality","")])}
-"""))
-    S.append(("Testing &amp; iterating", f"""
-<p>I sketched low-fidelity screens in Figma and used Claude Code to turn them into a clickable web app, so I could test the idea before spending time on visuals. I tested it individually with four first-year students at NHL Stenden.</p>
+    S.append(("Three decisions that shaped Shark", """
+<h3>One moment, not all of social anxiety</h3>
+<p>My first concept was a digital journal for the first weeks of university, but it tried to solve too many problems at once. I dropped it and focused on the moment a student's mind goes blank, because that's where a product can actually help.</p>
+<h3>Confidence, not comfort</h3>
+<p>Clinical psychologist Dr Corine Dijk pointed out that something comforting in the moment, like a grounding object, can turn into a safety behaviour that keeps anxiety going. So I designed for building real confidence through small experiments, not just feeling calmer.</p>
+<h3>Cards, not a grounding object</h3>
+<p>I tested three directions with three students: a booklet of scripts, a grounding object and digital coping cards. The grounding object got the best first reaction, but students said they needed help in the exact moment their mind went blank. So I chose coping cards that are always within reach.</p>
+""", gallery(pf, [("shark-wf1-1-screen","First wireframe: home screen with a student's coping cards",""),("shark-wf1-3-screen","First wireframe: check-in step with a prediction",""),("shark-wf1-4-screen","First wireframe: card building with three if-then prompts",""),("shark-wf1-6-screen","First wireframe: reflection comparing prediction and what happened","")], "200px") + '<p class="gal-cap">First wireframes, the version I tested with students</p>'))
+    S.append(("What testing showed", """
+<p>I used Claude Code to turn my Figma wireframes into a clickable web app, so I could test the flow with students before spending time on visuals. Then I tested it one-on-one with four first-year students at NHL Stenden.</p>
 <div class="stat-row"><div class="stat glass"><strong>6/7</strong>average concept appeal</div><div class="stat glass"><strong>5/7</strong>average likelihood of use</div></div>
-<p>Students got the concept and liked the prediction and reflection steps most. But three out of four were confused by the first step (what am I naming?), the suggestions needed clearer cues, and some worried they'd forget to open the app when it mattered.</p>
-<p>So for iteration two I added onboarding with an example card, simplified steps, used the COM-B model to think about capability, opportunity and motivation, and added a <strong>home-screen widget</strong> so the card lives where people already are. Dr Dijk reviewed it again and pointed out that the reflection should explicitly compare the prediction with what happened, so I made that comparison clearer.</p>
-<p>These are concept-test results with a small group, not proof of clinical effect.</p>
-"""))
-    S.append(("Visual identity", f"""
-<p>I wanted Shark to feel like a quiet, non-judgmental space. The palette mixes Dusk Teal, Soft Bondi and Sea Glass Mint, with Warm Clay for the more personal, emotional moments. I also designed the logo, typography and components.</p>
-{figure(pf, "shark-mock-2", "Several Shark screens laid out on a mint background", "High-fidelity screens")}
-{gallery(pf, [("shark-final-5","Final reflection screen asking if the prediction came true",""),("shark-final-6","Phone home screen with the Shark coping card widget","The home-screen widget"),("shark-mock-7","Shark onboarding screen on a phone over deep water","")], "200px")}
-"""))
-    S.append(("Outcome &amp; what I learned", """
-<p>The result is a high-fidelity product concept with interactive prototypes: brand identity, the three-step card flow, if-then prompts, a pre-event check-in, post-event reflection, the widget concept, HTML prototypes and a Figma prototype. It's a tested prototype, not a launched app.</p>
-<p>The biggest lesson: narrow the problem before jumping to solutions. Going back to my interviews and looking for patterns, instead of trying to prove my first idea right, was the turning point.</p>
-<p>I also learned how much responsibility comes with designing for mental health. Something that feels helpful isn't always good long term, and working with experts challenged my assumptions in the best way.</p>
-<p>Next, I'd test Shark in realistic situations like simulated presentations, with more students, to see if people actually reach for their cards when anxiety peaks.</p>
+<p>They liked the prediction and reflection steps most. But three out of four got stuck on the first step, so I added onboarding with an example card and simplified the steps. Some worried they'd forget to open the app, so I added a home-screen widget that keeps the card in sight.</p>
+<p>These are concept-test results from a small group, not proof of clinical effect.</p>
+""", gallery(pf, [("shark-wf2-9-screen","Second iteration wireframe: onboarding screen with the Shark tagline",""),("shark-wf2-3-screen","Second iteration wireframe: choosing the situation",""),("shark-wf2-5-screen","Second iteration wireframe: three if-then prompts",""),("shark-wf2-6-screen","Second iteration wireframe: reflection comparing prediction and reality","")], "200px") + '<p class="gal-cap">Second iteration, after testing</p>'))
+    S.append(("The final design", """
+<p>Shark helps students prepare for the moments their anxiety makes them want to avoid. Each card builds on CBT coping cards and adds two ideas from psychology: if-then prompts, so the words are ready when your mind goes blank (Gollwitzer), and a prediction you compare with what really happened, so every moment becomes evidence that you can handle it (Bandura). A home-screen widget keeps the card in sight when it matters.</p>
+<p>I named it after “shark mentality”: keep moving, even when it's uncomfortable. Soft teals and mint keep it calm and free of judgement.</p>
+""", f'<figure class="figure" style="margin:1.4em 0">{pic(pf, "shark-mock-2", "Several Shark screens laid out on a mint background")}</figure>'
+   + gallery(pf, [("shark-final-5","Final reflection screen asking if the prediction came true",""),("shark-final-6","Phone home screen with the Shark coping card widget",""),("shark-mock-7","Shark app screen on a phone over deep water","")], "220px")))
+    S.append(("What I learned", """
+<p>The biggest lesson was to narrow the problem before jumping to solutions. Going back to my interviews, instead of trying to prove my first idea right, was the turning point. Designing for mental health also taught me that something that feels helpful isn't always good in the long run, and that I need both users and experts to get it right. Next, I'd test Shark in real situations, like practice presentations, to see if students reach for their cards when anxiety peaks.</p>
 """))
     case_page(p, facts, S, "shark-mock-1", "A hand holding a phone showing the Shark app in a dark room",
               video={"file": "shark_movie.mp4", "src": "shark-movie.mp4", "poster": "shark-movie-poster.jpg", "length": "0:56", "label": "Shark app video",
-                     "desc": "A 56-second video with music and no narration. It walks through the Shark app: onboarding, picking an upcoming stressful event, writing coping responses, reflecting on the prediction afterwards, the list of saved cards, and pinning a card as a home-screen widget. It ends with the line: An app for social anxiety, by Keira de Freitas."})
+                     "desc": "A 56-second video with music and no narration. It walks through the Shark app: onboarding, picking an upcoming stressful event, writing coping responses, reflecting on the prediction afterwards, the list of saved cards, and pinning a card as a home-screen widget. It ends with the line: An app for social anxiety, by Keira de Freitas."},
+              result=("Concept test", "four first-year students rated the idea 6/7 for appeal and 5/7 for how likely they'd use it."))
 
 def build_troost():
     p = PROJECTS[1]; pf = "../../"
@@ -365,50 +356,41 @@ def build_troost():
         ("Focus", e(p["discipline"])),
     ]
     S = []
-    S.append(("The context", """
-<p>TroostOnline is a digital grief-support platform for children aged 9 to 13 who have experienced loss, and for the adults who support them: parents, guardians and teachers. The TroostOnline team asked for help with their existing website, and I worked on it together with a teammate.</p>
-<p>The challenge was designing for two very different audiences. Children needed something approachable and reassuring. Adults needed information that felt trustworthy and practical. And because the topic is so sensitive, everything had to feel supportive without being intrusive.</p>
+    S.append(("Two audiences, one sensitive topic", """
+<p><strong>Who:</strong> children aged 9 to 13 who have lost someone, and the parents, guardians and teachers who support them.<br>
+<strong>What:</strong> TroostOnline, a grief-support platform, needed a website that works for both.<br>
+<strong>Why it matters:</strong> children need something approachable and reassuring, adults need information they can trust, and on a topic this sensitive nothing can feel pushy.</p>
+<p>I took this on together with a teammate.</p>
 """))
-    S.append(("Research", """
-<p>I interviewed two childhood trauma experts, ran a co-creation session with a social worker, and held a testing session to see how children might interact with the features.</p>
-<ul>
-<li><strong>Emotional safety and autonomy:</strong> children shouldn't be pushed to share. They need to engage at their own pace.</li>
-<li><strong>Empathy plus clarity:</strong> kids need to feel understood, but also need clear, direct guidance.</li>
-<li><strong>Indirect expression helps:</strong> in the co-creation session, children could project feelings onto a plush toy. That inspired a mascot for emotional check-ins.</li>
-<li><strong>You're not alone:</strong> seeing other people's messages could be comforting, and meaningful enough to come back to.</li>
-<li><strong>Adults need practical resources</strong> to feel confident supporting a child.</li>
-</ul>
+    S.append(("Listening to experts first", """
+<p>Because of the sensitive topic and data protection laws, we couldn't involve children directly. So I learned from the people who work with them: I interviewed two childhood trauma experts and ran a co-creation session with a social worker. One thing kept coming back: children need to feel understood, but they shouldn't be pushed to share.</p>
 """))
-    S.append(("Light a Star", f"""
-<p>Children can light a star by writing a message to someone they miss, and explore stars left by other children. It creates a shared space for remembrance and a quiet sense that you're not alone. I also explored using coordinates so every star has its own place in the sky, which makes it feel more personal.</p>
-{gallery(pf, [("troost-wf-1","Wireframe of the Light a Star homepage with a message form","Wireframe: homepage"),("troost-wf-3","Wireframe showing a posted message and the message form","Wireframe: lighting a star"),("troost-wf-2","Wireframe of a posted star message","Wireframe: star posted"),("troost-wf-4","Wireframe of the sharing option for a star","Wireframe: sharing a star")], "240px")}
-<h3>The design</h3>
-<p>From the wireframes I designed the feature itself: a dark night sky where each message becomes a star, with soft colourful message bubbles so it feels warm instead of heavy.</p>
-{gallery(pf, [("troost-star-1","Light a Star design: a form to write a message to someone you miss, on a starry sky","Writing a message"),("troost-star-2","Light a Star design: confirmation that your star is lit, with its coordinates","Your star is lit"),("troost-star-3","Light a Star design: messages from other children floating in the sky","Reading other stars")], "220px")}
-<p>The wider platform was organised so different emotional needs had their own place: a feelings check-in with a mascot on the homepage, Light a Star, short relatable video snippets from other children (Samen Sterk), and a resource library for parents.</p>
-"""))
-    S.append(("Testing &amp; handoff", """
-<p>Feedback helped refine interactions: resource cards were changed because the original plus button confused people, and resource pages were tightened so important information stood out.</p>
-<p>I handed over the initial structure, wireframes, the Light a Star design and colour and typography recommendations. The platform is meant to support children, not replace professional help.</p>
-"""))
-    S.append(("It went live", f"""
-<p>Light a Star is now live on troostonline.nl as star messages: children write a message, get their own coordinates, and can find their star again later.</p>
-{gallery(pf, [("troost-live-4","The live TroostOnline site: Find your star message, with star tags hanging from a purple sky","Find your star message"),("troost-live-3","The live TroostOnline site: a popup explaining how star messages work","How it works"),("troost-live-2","The live TroostOnline site: the form to write a star message","Writing a star message")], "280px")}
-<p class="credit">Live on troostonline.nl. The final visual design of the website was made by another designer, building on my concept and wireframes.</p>
-"""))
+    S.append(("Two decisions that shaped Light a Star", """
+<h3>At their own pace, never pushed</h3>
+<p>The experts told me children shouldn't be pushed to share. So instead of asking them how they feel, Light a Star lets them write a message to someone they miss, whenever they're ready, and it becomes a star in the sky.</p>
+<h3>Other children's stars, so no one feels alone</h3>
+<p>Seeing messages from others could make children feel less alone and give them a reason to come back. So in my concept, children could explore the stars other children had left, and each star got its own coordinates, so it has its own place in the sky.</p>
+""", gallery(pf, [("troost-wf-1-screen","Wireframe of the Light a Star homepage with a message form",""),("troost-wf-3-screen","Wireframe showing a posted message and the message form",""),("troost-wf-2-screen","Wireframe of a posted star message",""),("troost-wf-4-screen","Wireframe of the sharing option for a star","")], "380px") + '<p class="gal-cap">Wireframes</p>'))
+    S.append(("The design", """
+<p>I designed Light a Star as a dark night sky where every message becomes a star, with soft, colourful message bubbles so it feels warm instead of heavy. Around it, the platform gives each need its own place, like short videos from other children (Samen Sterk) and a resource library for parents.</p>
+<p>Feedback helped me refine it. People were confused by the plus button on the resource cards, so I changed it, and I tightened the resource pages so the important information stood out. I handed over the structure, the wireframes, the Light a Star design, and colour and typography recommendations.</p>
+""", gallery(pf, [("troost-star-1","Light a Star design: a form to write a message to someone you miss, on a starry sky",""),("troost-star-2","Light a Star design: confirmation that your star is lit, with its coordinates",""),("troost-star-3","Light a Star design: messages from other children floating in the sky","")], "300px")))
+    S.append(("It went live", """
+<p>Light a Star is now live on troostonline.nl as star messages. Children write a message, get their own coordinates, and can find their star again later. Reading other children's stars didn't make it into the live version, so for now each child can only find their own.</p>
+""", gallery(pf, [("troost-live-4","The live TroostOnline site: Find your star message, with star tags hanging from a purple sky",""),("troost-live-3","The live TroostOnline site: a popup explaining how star messages work",""),("troost-live-2","The live TroostOnline site: the form to write a star message","")], "300px")
+   + '<p class="credit">Live on troostonline.nl. The final visual design of the website was made by another designer, building on my concept and wireframes.</p>'))
     S.append(("What I learned", """
-<p>This project taught me to design beyond function. A feature can be technically simple and still feel uncomfortable or overwhelming, so I had to think about how people feel while using it.</p>
-<p>Talking to experts helped me avoid designing from assumptions. Looking back, I'd involve children more directly throughout the process and do more usability testing with both audiences.</p>
-<p>Good UX isn't only about completing tasks. It's about making people feel safe, understood and supported.</p>
+<p>This project taught me to design beyond function. A feature can be simple and still feel uncomfortable or overwhelming, so I had to think about how people feel while they use it. Since we couldn't talk to children themselves, the experts were what kept me from designing on assumptions.</p>
 """))
-    case_page(p, facts, S, "troost-mockup", "A laptop on a study desk showing the Light a Star screen: a starry sky with a form to write a message to someone you miss")
+    case_page(p, facts, S, "troost-mockup", "A laptop on a study desk showing the Light a Star screen: a starry sky with a form to write a message to someone you miss",
+              result=("Outcome", "my concept is now live on troostonline.nl, with the final visual design by another designer."))
 
 # ---------------------------------------------------------------- about
 CITIES = [  # name, lat, lon, colour, text
-    ("Madrid", 40.42, -3.70, "#B8FF2E", "Where I'm from, and home again. I'm doing my Master's in UX at UDIT here."),
+    ("Madrid", 40.42, -3.70, "#B8FF2E", "Where I'm currently doing my Master's in Digital UX at UDIT."),
     ("Leeuwarden", 53.20, 5.80, "#ffe066", "Where I studied Communication &amp; Multimedia Design at NHL Stenden."),
-    ("Amsterdam", 52.37, 4.90, "#b48cff", "Where I did my internship."),
-    ("Copenhagen", 55.68, 12.57, "#7cf0b0", "Where I spent my exchange semester."),
+    ("Amsterdam", 52.37, 4.90, "#b48cff", "Where I did my visual design internship at KLM."),
+    ("Copenhagen", 55.68, 12.57, "#7cf0b0", "Where I did a minor in Digital Product Development."),
 ]
 
 def globe_svg():
@@ -445,9 +427,8 @@ def build_about():
             f'</button>')
     portrait = win("keira_doll.png", flip, cls="portrait win--purple is-doll", body_cls="win-body--flush", tag="div")
     intro = win("about_me.txt", f"""        <h1>Hi! I'm Keira</h1>
-        <p class="lede">I'm an emerging UX/UI designer from Madrid. I care about how a product works <em>and</em> how it feels to use it.</p>
-        <p>I studied Communication &amp; Multimedia Design at NHL Stenden in the Netherlands, and I'm now doing the Master's in User Experience for the Design of Digital Products and Services at UDIT. Living between Spain, the Netherlands and Denmark made me adaptable and curious about different ways of thinking. I speak Spanish, English and Dutch.</p>
-        <p>I'm at the start of my UX career, so you won't find a huge pile of projects here. What you will find is how I think: how I listen to people, narrow a problem down, and turn it into something useful.</p>
+        <p class="lede">I'm a UX/UI designer from Madrid.</p>
+      <p>When I'm not designing, I'm making videos, travelling or singing, so storytelling comes naturally to me. I bring that into my work, and I love presenting ideas and getting people excited about them. After living in Spain, the Netherlands and Denmark, I feel right at home in international teams, and I speak Spanish, English and Dutch.</p>
         <p style="margin-top:1.4rem"><a class="btn btn--lime btn--caps" href="{pf}assets/CV-Keira-de-Freitas.pdf" download>Download my CV <span class="visually-hidden">(PDF)</span></a></p>""",
         cls="win--blue", label="About me")
     where = win("mrs_worldwide.map", f"""<h2>Places that shaped me</h2>
@@ -455,8 +436,8 @@ def build_about():
         cls="reveal", label="Places that shaped me")
     exp = win("experience.txt", """<h2>My CV, but cuter</h2>
         <ul class="exp-list">
-          <li><h3>Student Assistant, Communication &amp; Marketing at NHL Stenden</h3><p class="exp-date">Dec 2025 – Jul 2026</p><p>Social media and content for students, plus presenting and hosting. Instagram grew from about 19.7K to 29.9K followers during my time there.</p></li>
-          <li><h3>Visual Design Intern at KLM Engineering &amp; Maintenance</h3><p class="exp-date">Feb – Jul 2025</p><p>Onboarding communication, campaign materials, newsletters, dashboards and employee resources. It showed me how design makes information more accessible.</p></li>
+          <li><h3>Student Assistant, Content Creator at NHL Stenden</h3><p class="exp-date">Dec 2025 – Jul 2026</p><p>I made social media content for students and did presenting and hosting. Instagram grew from about 19.7K to 29.9K followers while I was there.</p></li>
+          <li><h3>Visual Design Intern at KLM Engineering &amp; Maintenance</h3><p class="exp-date">Feb – Jul 2025</p><p>I designed onboarding communication, campaign materials, newsletters, dashboards and employee resources. It showed me how good design makes information easier to understand and use.</p></li>
           <li><h3>Tools</h3><p>Figma, FigJam, Framer, Adobe Illustrator, Photoshop and InDesign, Miro, Canva, and vibe coding (Claude Code).</p></li>
         </ul>""", cls="reveal", body_cls="win-body--tint", label="Experience")
     body = f"""{header(pf, "about")}
@@ -465,14 +446,14 @@ def build_about():
   <div class="about-row">{where}{exp}</div>
 </main>
 {footer(pf, "about_me.txt")}""".replace("</body>", f'<script src="{pf}assets/globe.js" defer></script>\n</body>', 1)
-    write("about/index.html", head("About · Keira de Freitas", "About Keira de Freitas, UX/UI designer in Madrid.", pf) + body)
+    write("about/index.html", head("About Keira de Freitas", "About Keira de Freitas, UX/UI designer in Madrid.", pf) + body)
 
 # ---------------------------------------------------------------- contact
 def build_contact():
     pf = "../"
     w = win("new message! (1)", f"""<div style="text-align:center;max-width:720px;margin:0 auto">{ENVELOPE}
         <h1 style="margin-top:.4em">Let's talk!</h1>
-        <p class="lede" style="margin:0 auto 1.6rem">I'm looking to grow as a Junior UX/UI Designer in a team where I can learn, contribute ideas and work on meaningful products. Whether it's about a project, a question about my work or a role, I'd love to hear from you.</p>
+        <p class="lede" style="margin:0 auto 1.6rem">I'm looking for a UX/UI internship or junior role in a team where I can learn, bring ideas and work on products that matter. Got a project, a question about my work or a role in mind? I'd love to hear from you.</p>
         <p style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center"><a class="btn btn--lime btn--caps" href="mailto:{EMAIL}">Send me an email</a><a class="btn btn--glass btn--caps" href="{LINKEDIN}" rel="noopener">LinkedIn</a></p>
         <p class="copy-line">or copy my email: <button type="button" class="copy-mini copy-email" data-email="{EMAIL}" aria-label="Copy my email address, {EMAIL}">{EMAIL} <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></p>
         <p class="copy-status visually-hidden" role="status" aria-live="polite"></p>
@@ -480,7 +461,7 @@ def build_contact():
     body = f"""{header(pf, "contact")}
 <main id="main" class="desk contact-desk" style="max-width:1000px">{w}</main>
 {footer(pf, "new message! (1)")}"""
-    write("contact/index.html", head("Contact · Keira de Freitas", "Get in touch with Keira de Freitas.", pf) + body)
+    write("contact/index.html", head("Contact Keira de Freitas", "Get in touch with Keira de Freitas.", pf) + body)
 
 FAVICON = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ec4db6"/><stop offset="1" stop-color="#A0006C"/></linearGradient></defs><rect x="4" y="4" width="56" height="56" rx="14" fill="url(#g)" stroke="#fff" stroke-width="3"/><ellipse cx="32" cy="17" rx="22" ry="10" fill="#fff" opacity=".5"/><text x="32" y="45" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="34" fill="#fff">K</text></svg>"""
 
