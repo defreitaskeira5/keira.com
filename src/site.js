@@ -2,6 +2,8 @@
 (function () {
   var root = document.documentElement;
   root.classList.remove('no-js');
+  var ES = (root.getAttribute('lang') || '').slice(0, 2) === 'es';
+  function T(en, es) { return ES ? es : en; }
 
   // --- Motion toggle (remembers choice; OS setting is respected by default)
   var KEY = 'kdf-motion';
@@ -13,11 +15,11 @@
     root.classList.toggle('force-motion', !reduced && osReduce);
     document.querySelectorAll('.motion-toggle').forEach(function (btn) {
       btn.setAttribute('aria-pressed', reduced ? 'true' : 'false');
-      btn.querySelector('.label').textContent = reduced ? 'Animations off' : 'Animations on';
+      btn.querySelector('.label').textContent = reduced ? T('Animations off', 'Animaciones desactivadas') : T('Animations on', 'Animaciones activadas');
     });
     document.querySelectorAll('.motion-link').forEach(function (l) {
       l.setAttribute('aria-pressed', reduced ? 'true' : 'false');
-      l.querySelector('.label').textContent = reduced ? 'Turn animations on' : 'Turn animations off';
+      l.querySelector('.label').textContent = reduced ? T('Turn animations on', 'Activar animaciones') : T('Turn animations off', 'Desactivar animaciones');
     });
   }
   var reduced = saved ? saved === 'off' : osReduce;
@@ -113,15 +115,15 @@ document.querySelectorAll('[data-player]').forEach(function (box) {
   function toggle() { if (v.paused || v.ended) { v.play(); } else { v.pause(); } }
   play.addEventListener('click', toggle);
   v.addEventListener('click', toggle);
-  v.addEventListener('play', function () { box.classList.add('is-playing'); play.setAttribute('aria-label', 'Pause video'); });
-  v.addEventListener('pause', function () { box.classList.remove('is-playing'); play.setAttribute('aria-label', 'Play video'); });
-  v.addEventListener('ended', function () { box.classList.remove('is-playing'); play.setAttribute('aria-label', 'Play video again'); });
+  v.addEventListener('play', function () { box.classList.add('is-playing'); play.setAttribute('aria-label', T('Pause video', 'Pausar vídeo')); });
+  v.addEventListener('pause', function () { box.classList.remove('is-playing'); play.setAttribute('aria-label', T('Play video', 'Reproducir vídeo')); });
+  v.addEventListener('ended', function () { box.classList.remove('is-playing'); play.setAttribute('aria-label', T('Play video again', 'Volver a reproducir el vídeo')); });
   v.addEventListener('timeupdate', sync);
   v.addEventListener('loadedmetadata', sync);
   seek.addEventListener('input', function () { if (v.duration) { v.currentTime = (seek.value / 100) * v.duration; sync(); } });
   mute.addEventListener('click', function () {
     v.muted = !v.muted; box.classList.toggle('is-muted', v.muted);
-    mute.setAttribute('aria-label', v.muted ? 'Unmute' : 'Mute');
+    mute.setAttribute('aria-label', v.muted ? T('Unmute', 'Activar sonido') : T('Mute', 'Silenciar'));
   });
   if (full) full.addEventListener('click', function () {
     var el = v; (el.requestFullscreen || el.webkitRequestFullscreen || el.webkitEnterFullscreen || function () {}).call(el);
@@ -159,9 +161,9 @@ document.querySelectorAll('[data-player]').forEach(function (box) {
   function go(toDoll) {
     if (toDoll === isDoll || (!toDoll && !real.complete)) return;
     isDoll = toDoll; var from = shown, to = toDoll ? doll : real; shown = to;
-    win.classList.toggle('is-doll', toDoll); if (title) title.textContent = toDoll ? 'keira_doll.png' : 'keira_irl.jpg';
+    win.classList.toggle('is-doll', toDoll); if (title) title.textContent = toDoll ? T('keira_doll.png', 'keira_muñeca.png') : 'keira_irl.jpg';
     btn.setAttribute('aria-pressed', String(!toDoll));
-    btn.setAttribute('aria-label', toDoll ? 'Doll version of Keira. Press to see the real photo' : 'Photo of Keira smiling, with curly hair. Press to see the doll version');
+    btn.setAttribute('aria-label', toDoll ? T('Doll version of Keira. Press to see the real photo', 'Versión muñeca de Keira. Pulsa para ver la foto real') : T('Photo of Keira smiling, with curly hair. Press to see the doll version', 'Foto de Keira sonriendo, con el pelo rizado. Pulsa para ver la versión muñeca'));
     if (reduce) { draw(to, 1); } else { steps(from, to); }
   }
   function schedule() {
@@ -186,13 +188,13 @@ document.querySelectorAll('.copy-email').forEach(function (btn) {
   btn.addEventListener('click', function () {
     var email = btn.dataset.email;
     function done() {
-      btn.textContent = 'Copied!'; btn.classList.add('is-copied'); if (status) status.textContent = 'Email address copied: ' + email;
+      btn.textContent = T('Copied!', '¡Copiado!'); btn.classList.add('is-copied'); if (status) status.textContent = T('Email address copied: ', 'Email copiado: ') + email;
       clearTimeout(t); t = setTimeout(function () { btn.innerHTML = label; btn.classList.remove('is-copied'); }, 1800);
     }
     if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(email).then(done, fallback); } else { fallback(); }
     function fallback() {
       var ta = document.createElement('textarea'); ta.value = email; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
-      document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) { window.prompt('Copy my email:', email); } document.body.removeChild(ta);
+      document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) { window.prompt(T('Copy my email:', 'Copia mi email:'), email); } document.body.removeChild(ta);
     }
   });
 });
@@ -205,7 +207,7 @@ document.querySelectorAll('.copy-email').forEach(function (btn) {
     if (!maxWin) return;
     var btn = maxWin.querySelector('.wc-max');
     maxWin.classList.remove('is-max');
-    if (btn) { btn.setAttribute('aria-pressed', 'false'); btn.setAttribute('aria-label', btn.getAttribute('aria-label').replace(/^Restore/, 'Maximise')); }
+    if (btn) { btn.setAttribute('aria-pressed', 'false'); btn.setAttribute('aria-label', btn.getAttribute('aria-label').replace(/^(Restore|Restaurar)/, T('Maximise', 'Maximizar'))); }
     if (backdrop) backdrop.hidden = true;
     if (ghost && ghost.parentNode) ghost.parentNode.removeChild(ghost);
     ghost = null;
@@ -231,7 +233,7 @@ document.querySelectorAll('.copy-email').forEach(function (btn) {
     root.classList.add('has-max');
     var btn = win.querySelector('.wc-max');
     btn.setAttribute('aria-pressed', 'true');
-    btn.setAttribute('aria-label', btn.getAttribute('aria-label').replace(/^Maximise/, 'Restore'));
+    btn.setAttribute('aria-label', btn.getAttribute('aria-label').replace(/^(Maximise|Maximizar)/, T('Restore', 'Restaurar')));
     maxWin = win;
   }
   document.querySelectorAll('.wc-max').forEach(function (btn) {

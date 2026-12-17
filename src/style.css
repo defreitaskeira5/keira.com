@@ -784,3 +784,8 @@ html.reduce-motion .win.is-max { animation: none !important; }
   .sec-media .gallery[style*="--min:200px"], .sec-media .gallery[style*="--min:220px"] { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .home-row { margin-top: 16px; }
 }
+
+/* language switch */
+.lang .lang-link { color: #8a7f93; border-radius: 4px; padding: 0 2px; }
+.lang .lang-link:hover { color: var(--magenta); }
+.lang .lang-link:focus-visible { outline: 2px solid var(--magenta); outline-offset: 2px; }

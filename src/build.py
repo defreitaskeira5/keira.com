@@ -474,4 +474,8 @@ if __name__ == "__main__":
     shutil.copy(os.path.join(SRC, "favicon.svg"), os.path.join(ROOT, "assets/favicon.svg"))
     open(os.path.join(ROOT, ".nojekyll"), "w").close()
     build_home(); build_work(); build_shark(); build_troost(); build_about(); build_contact()
+    import sys; sys.path.insert(0, SRC)
+    import make_es
+    left = make_es.build(ROOT)
+    if left: print("Not translated yet:", left)
     print("Built into", ROOT)

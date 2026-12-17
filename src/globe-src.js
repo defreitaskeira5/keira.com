@@ -15,7 +15,9 @@ function init(box) {
   cv.className = 'globe-cv';
   cv.tabIndex = 0;
   cv.setAttribute('role', 'img');
-  cv.setAttribute('aria-label', 'Interactive globe with pins on Madrid, Leeuwarden, Amsterdam and Copenhagen. Drag it, or use the arrow keys, to spin the world.');
+  const ES = (document.documentElement.getAttribute('lang') || '').slice(0, 2) === 'es';
+  const LABEL = ES ? { Amsterdam: 'Ámsterdam', Copenhagen: 'Copenhague' } : {};
+  cv.setAttribute('aria-label', ES ? 'Globo terráqueo interactivo con chinchetas en Madrid, Leeuwarden, Ámsterdam y Copenhague. Arrástralo, o usa las flechas del teclado, para girar el mundo.' : 'Interactive globe with pins on Madrid, Leeuwarden, Amsterdam and Copenhagen. Drag it, or use the arrow keys, to spin the world.');
   box.appendChild(cv);
   if (svg) svg.style.display = 'none';
   box.classList.add('globe-live');
@@ -30,7 +32,7 @@ function init(box) {
     const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) * D, y = (e.clientY - r.top) * D;
     let best = null, bd = 11 * D;
     pins.forEach(([n, px, py]) => { const d = Math.hypot(px - x, py - y); if (d < bd) { bd = d; best = n; } });
-    if (best && !dragging) { tip.textContent = best; tip.style.left = (e.clientX - r.left + 10) + 'px'; tip.style.top = (e.clientY - r.top + 20) + 'px'; tip.classList.add('on'); }
+    if (best && !dragging) { tip.textContent = LABEL[best] || best; tip.style.left = (e.clientX - r.left + 10) + 'px'; tip.style.top = (e.clientY - r.top + 20) + 'px'; tip.classList.add('on'); }
     else tip.classList.remove('on');
   }
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('reduce-motion');
