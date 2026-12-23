@@ -58,6 +58,8 @@ def build(root):
                     if new is not None: el[a] = new
             if el.name == "a" and el.get("href", "").startswith("https://www.linkedin.com/in/keiradefreitas"):
                 el["href"] = "https://www.linkedin.com/in/keiradefreitas/?locale=es-ES"
+            if el.name == "a" and el.get("href", "").endswith("CV-Keira-de-Freitas.pdf"):
+                el["href"] = el["href"].replace("CV-Keira-de-Freitas.pdf", "CV-Keira-de-Freitas-ES.pdf")
             for a in URL_ATTRS:
                 if el.has_attr(a):
                     v = el[a]
